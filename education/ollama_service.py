@@ -7,6 +7,10 @@ from decouple import config
 OLLAMA_URL = config('OLLAMA_URL', default='http://127.0.0.1:11434/api/generate')
 OLLAMA_MODEL = config('OLLAMA_MODEL', default='gemma3:4b')
 OLLAMA_VISION_MODEL = config('OLLAMA_VISION_MODEL', default='gemma3:4b')
+# Tune from .env without modifying application callers.
+OLLAMA_QUICK_TOKENS = config('OLLAMA_QUICK_TOKENS', default=140, cast=int)
+OLLAMA_DETAIL_TOKENS = config('OLLAMA_DETAIL_TOKENS', default=360, cast=int)
+OLLAMA_HISTORY_TURNS = config('OLLAMA_HISTORY_TURNS', default=2, cast=int)
 _session = requests.Session()
 
 
@@ -31,7 +35,7 @@ def clean_history(history):
                 pairs.append((pending, text))
             pending = None
     messages = []
-    for question, answer in pairs[-3:]:
+    for question, answer in pairs[-max(0, OLLAMA_HISTORY_TURNS):] if OLLAMA_HISTORY_TURNS else []:
         messages.extend([
             {'role':'user', 'content':question[:300]},
             {'role':'assistant', 'content':answer[:500]},
@@ -43,11 +47,12 @@ def _payload(prompt, stream=False, images=None, mode='quick', system=None, histo
     payload = {
         'model': OLLAMA_VISION_MODEL if images else OLLAMA_MODEL,
         'stream': stream,
-        'keep_alive': config('OLLAMA_KEEP_ALIVE', default='10m'),
+        'keep_alive': config('OLLAMA_KEEP_ALIVE', default='30m'),
+        'think': False,  # Disable reasoning on models that support this option.
         'options': {
             'temperature': 0.4,
-            'num_predict': 550 if mode == 'detail' else 220,
-            'num_ctx': config('OLLAMA_NUM_CTX', default=2048, cast=int),
+            'num_predict': OLLAMA_DETAIL_TOKENS if mode == 'detail' else OLLAMA_QUICK_TOKENS,
+            'num_ctx': config('OLLAMA_NUM_CTX', default=1024, cast=int),
         },
     }
     if system is None:
@@ -124,7 +129,7 @@ def stream_ollama(prompt, images=None, mode='quick', system=None, history=None):
                 else:
                     buffered += chunk
                     # Only hold a very short prefix to detect placeholder answers.
-                    if len(buffered) >= 32:
+                    if len(buffered) >= 1:
                         yield buffered
                         buffered = ''
                         emitted = True

@@ -692,6 +692,54 @@ body.page-healthy-lifestyle .header::after{
 .pentra-brand-main{font-family:'Berlin Sans FB Demi','Berlin Sans FB','Arial Black',sans-serif;font-weight:600;letter-spacing:.3px;text-transform:uppercase;}
 .pentra-brand-one{font-family:'Bell MT','Times New Roman',serif;font-style:italic;font-weight:400;text-transform:lowercase;margin-left:2px;}
 </style>
+
+
+
+
+<style id="hc-user-controls-styles">
+.hc-topbar{gap:18px!important}
+.hc-user-tools{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.hc-tool-select-wrap{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 12px;border:1px solid #eadde0;border-radius:14px;background:#fff8f8;color:#292929;box-shadow:0 3px 10px rgba(35,20,20,.05)}
+.hc-tool-icon{font-size:20px;line-height:1;color:#923D3D}
+.hc-tool-select{border:0!important;outline:0!important;background:transparent!important;color:#292929!important;font-family:inherit;font-size:13px;font-weight:600;min-width:78px;padding:8px 2px;cursor:pointer}
+.hc-notification-wrap{position:relative}
+.hc-notification-button{width:44px;height:42px;border:1px solid #eadde0;border-radius:14px;background:#fff8f8;color:#923D3D;font-size:23px;cursor:pointer;box-shadow:0 3px 10px rgba(35,20,20,.05)}
+.hc-notification-button:hover,.hc-tool-select-wrap:focus-within{border-color:#923D3D;box-shadow:0 0 0 3px rgba(146,61,61,.10)}
+.hc-notification-panel{position:absolute;right:0;top:calc(100% + 10px);width:min(300px,calc(100vw - 30px));z-index:1200;background:#fff;color:#292929;border:1px solid #D8CBB9;border-radius:16px;padding:16px;box-shadow:0 14px 35px rgba(35,20,20,.16)}
+.hc-notification-panel[hidden]{display:none!important}
+.hc-notification-title{font-weight:800;color:#923D3D;font-size:16px;margin-bottom:8px}
+.hc-notification-empty{margin:0;padding:16px 8px;text-align:center;color:#5d5650;font-size:13px}
+.chatbot-float.hc-aaruu-widget{position:fixed!important;right:20px!important;bottom:20px!important;z-index:1100!important;display:flex!important;align-items:center!important;gap:10px!important;width:auto!important;max-width:min(330px,calc(100vw - 28px))!important;padding:8px 14px 8px 8px!important;border:2px solid #6F8F7A!important;border-radius:60px!important;background:#fff!important;color:#292929!important;text-decoration:none!important;box-shadow:0 8px 25px rgba(40,30,25,.18)!important;filter:none!important;opacity:1!important}
+.hc-aaruu-avatar{display:block;width:66px;height:66px;flex:0 0 66px;border-radius:50%;overflow:hidden;background:#E8F0EA;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.12);animation:hcAaruuWave 3s ease-in-out infinite;transform-origin:bottom center}
+.hc-aaruu-avatar img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 43%}
+.hc-aaruu-copy{display:flex;flex-direction:column;line-height:1.18;text-align:left;white-space:normal}
+.hc-aaruu-copy strong{font-size:15px;color:#292929!important}
+.hc-aaruu-copy b{font-size:19px;color:#923D3D!important}
+.hc-aaruu-copy span{font-size:12px;color:#292929!important}
+.hc-aaruu-widget:hover{transform:translateY(-3px)!important;background:#fff!important;color:#292929!important}
+@keyframes hcAaruuWave{0%,100%{transform:rotate(0)}25%{transform:rotate(-3deg)}50%{transform:rotate(2deg)}75%{transform:rotate(-2deg)}}
+@media(max-width:720px){
+ .hc-topbar{align-items:flex-start!important;flex-wrap:wrap!important}
+ .hc-user-tools{width:100%;justify-content:flex-end;gap:7px}
+ .hc-tool-select-wrap{min-height:36px;padding:0 8px}
+ .hc-tool-select{min-width:62px;font-size:12px}
+ .hc-notification-button{height:36px;width:38px}
+ .chatbot-float.hc-aaruu-widget{right:10px!important;bottom:12px!important;gap:7px!important;padding:6px 10px 6px 6px!important}
+ .hc-aaruu-avatar{width:54px;height:54px;flex-basis:54px}
+ .hc-aaruu-copy strong{font-size:12px}.hc-aaruu-copy b{font-size:16px}.hc-aaruu-copy span{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){.hc-aaruu-avatar{animation:none!important}}
+</style>
+
+
+<style id="hc-translation-widget-style">
+/* Keep the translation engine hidden; the existing language selector controls it. */
+#google_translate_element,.goog-te-banner-frame,.goog-te-gadget,
+.goog-te-balloon-frame,.goog-tooltip,.goog-tooltip:hover{display:none!important}
+body{top:0!important}
+.skiptranslate{display:none!important}
+</style>
+
 </head>
 
 <body class="page-healthy-lifestyle">
@@ -702,7 +750,27 @@ body.page-healthy-lifestyle .header::after{
         <span class="hc-logo">♥</span>
         <span class="hc-brand-copy"><strong><span class="pentra-brand-main">PENTRA</span><span class="pentra-brand-one">one</span></strong><small>Empowering Rural Communities</small></span>
     </a>
-    <div class="hc-community-line">Healthy People <span>•</span> Stronger Communities</div>
+    <div class="hc-user-tools" aria-label="Healthcare settings">
+      <label class="hc-tool-select-wrap" title="Select language">
+        <span class="hc-tool-icon" aria-hidden="true">🌐</span>
+        <select id="hcLanguageSelect" class="hc-tool-select" aria-label="Language">
+          <option value="en">English</option><option value="hi">हिन्दी</option>
+          <option value="mr">मराठी</option><option value="ta">தமிழ்</option>
+          <option value="te">తెలుగు</option><option value="kn">ಕನ್ನಡ</option>
+          <option value="gu">ગુજરાતી</option><option value="bn">বাংলা</option>
+          <option value="raj">राजस्थानी</option>
+        </select>
+      </label>
+      <div class="hc-notification-wrap">
+        <button type="button" id="hcNotificationButton" class="hc-notification-button" aria-label="Notifications" aria-expanded="false">
+          <span aria-hidden="true">🔔</span>
+        </button>
+        <div id="hcNotificationPanel" class="hc-notification-panel" hidden>
+          <div class="hc-notification-title">Notifications</div>
+          <p class="hc-notification-empty">No new notifications</p>
+        </div>
+      </div>
+    </div>
 </div>
 <nav class="hc-mainnav" aria-label="Healthcare navigation">
     <a href="{% url 'healthcare_home' %}">Home</a>
@@ -712,7 +780,7 @@ body.page-healthy-lifestyle .header::after{
     <a href="{% url 'health_report_ocr' %}">Health Report</a>
     <a href="{% url 'nearby_healthcare' %}">Nearby Healthcare</a>
     <a href="{% url 'emergency_helpline' %}">Emergency Helpline</a>
-    <a href="{% url 'healthcare_chatbot' %}">AI Health Assistant</a>
+    <a href="{% url 'healthcare_chatbot' %}" data-open-health-tutor="true">AI Health Assistant</a>
 </nav>
 
 
@@ -1103,6 +1171,10 @@ updateLifestyleProgress();
 
 
 <!-- PENTRAONE HEALTHCARE COMMON FOOTER -->
+<a href="{% url 'healthcare_chatbot' %}" data-open-health-tutor="true" class="chatbot-float hc-aaruu-widget" aria-label="Open Aaruu Health Assistant">
+      <span class="hc-aaruu-avatar"><img src="data:image/webp;base64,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" alt="Aaruu, your doctor assistant"></span>
+      <span class="hc-aaruu-copy"><strong>Hii, I’m</strong><b>Aaruu</b><span>Your Health Assistant</span></span>
+    </a>
 <footer class="hc-footer">
     <div class="hc-footer-grid">
         <div>
@@ -1128,6 +1200,111 @@ updateLifestyleProgress();
     </div>
     <div class="hc-footer-bottom">© PentraOne · Empowering Rural Communities · Healthcare for a Better Tomorrow</div>
 </footer>
+
+
+
+
+
+
+
+
+<script id="hc-full-language-script">
+(function () {
+  const selector = document.getElementById('hcLanguageSelect');
+  if (!selector) return;
+
+  const supported = new Set(['en','hi','mr','ta','te','kn','gu','bn']);
+  const storageKey = 'pentraHealthcareLanguage';
+
+  function writeCookie(value) {
+    const cookie = 'googtrans=' + value + ';path=/;max-age=31536000;SameSite=Lax';
+    document.cookie = cookie;
+    try { localStorage.setItem(storageKey, selector.value); } catch (e) {}
+  }
+
+  function triggerGoogleLanguage(language) {
+    const combo = document.querySelector('.goog-te-combo');
+    if (!combo) return false;
+    combo.value = language;
+    combo.dispatchEvent(new Event('change', { bubbles: true }));
+    return true;
+  }
+
+  function applyLanguage(language, shouldReload) {
+    if (!supported.has(language)) {
+      if (language === 'raj') {
+        window.alert('Rajasthani is not currently available in the translation provider. Please choose another language. Rajasthani needs its own verified translation dictionary.');
+        selector.value = 'en';
+        try { localStorage.setItem(storageKey, 'en'); } catch (e) {}
+        document.cookie = 'googtrans=;path=/;max-age=0';
+        return;
+      }
+      language = 'en';
+    }
+
+    selector.value = language;
+    if (language === 'en') {
+      document.cookie = 'googtrans=;path=/;max-age=0;SameSite=Lax';
+      try { localStorage.setItem(storageKey, 'en'); } catch (e) {}
+      if (shouldReload) window.location.reload();
+      return;
+    }
+
+    writeCookie('/en/' + language);
+
+    // If the translator is already initialized, translate the currently visible page
+    // immediately. Otherwise reload once so the saved language is applied on first load.
+    if (!triggerGoogleLanguage(language) && shouldReload) {
+      window.location.reload();
+    }
+  }
+
+  window.googleTranslateElementInit = function () {
+    if (!window.google || !google.translate || !google.translate.TranslateElement) return;
+    new google.translate.TranslateElement({
+      pageLanguage: 'en',
+      includedLanguages: 'hi,mr,ta,te,kn,gu,bn',
+      autoDisplay: false,
+      layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+    }, 'google_translate_element');
+
+    const saved = selector.value || 'en';
+    if (saved !== 'en' && supported.has(saved)) {
+      const start = Date.now();
+      const wait = setInterval(function () {
+        if (triggerGoogleLanguage(saved) || Date.now() - start > 10000) clearInterval(wait);
+      }, 250);
+    }
+  };
+
+  let saved = 'en';
+  try { saved = localStorage.getItem(storageKey) || 'en'; } catch (e) {}
+  if (!selector.value || selector.value === 'en') selector.value = saved;
+  if (supported.has(selector.value) && selector.value !== 'en') {
+    // Cookie is what carries the chosen language across Django page navigation.
+    writeCookie('/en/' + selector.value);
+  }
+
+  selector.addEventListener('change', function () {
+    applyLanguage(selector.value, true);
+  });
+
+  // Add the translation mount point and load the translator once per page.
+  if (!document.getElementById('google_translate_element')) {
+    const mount = document.createElement('div');
+    mount.id = 'google_translate_element';
+    mount.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(mount);
+  }
+  if (!document.querySelector('script[data-hc-google-translate]')) {
+    const script = document.createElement('script');
+    script.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+    script.async = true;
+    script.setAttribute('data-hc-google-translate', 'true');
+    document.head.appendChild(script);
+  }
+})();
+</script>
 
 </body>
 </html>

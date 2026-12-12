@@ -385,6 +385,15 @@
             backdrop-filter: blur(16px);
         }
 
+        .message-row.ai .message-bubble { white-space: normal; }
+        .message-row.ai .message-bubble p { margin: 0 0 10px; }
+        .message-row.ai .message-bubble p:last-child { margin-bottom: 0; }
+        .message-row.ai .message-bubble ol,
+        .message-row.ai .message-bubble ul { padding-left: 23px; margin: 8px 0 14px; }
+        .message-row.ai .message-bubble li { margin-bottom: 9px; }
+        .message-row.ai .message-bubble strong { font-weight: 750; color: #fff; }
+        .message-row.ai .message-bubble code { font-family: Consolas, monospace; }
+
         .message-row.user .message-bubble {
             background:
                 linear-gradient(145deg, rgba(255,255,255,0.98), rgba(232,232,232,0.92));
@@ -820,7 +829,223 @@
         button:disabled { opacity:.5; cursor:not-allowed; }
         button:focus-visible { outline:2px solid #93c5fd; outline-offset:3px; }
         @media (max-width:400px) { .input-box { gap:5px; padding-left:8px; } .voice-btn { width:36px; height:36px; } }
-    </style>
+
+/* PENTRA ONE — APPROVED OBSIDIAN TRANSPARENT GLASS UI */
+:root {--gold:#e3bd79; --text:#faf8f3; --muted:rgba(245,241,231,.68); --line:rgba(251,246,236,.21); --line-soft:rgba(251,246,236,.12); --shadow:rgba(0,0,0,.56)}
+body {background:#131313; background-image:radial-gradient(circle at 85% 15%,rgba(198,161,104,.09),transparent 35%),linear-gradient(135deg,#181818,#080808);}
+body::before,body::after {display:none}
+.chat-container {width:min(1040px,100%);height:min(790px,calc(100dvh - 72px));border-radius:26px;background:linear-gradient(135deg,rgba(53,49,44,.52),rgba(14,14,14,.73) 42%,rgba(38,36,32,.55));border:1px solid rgba(250,237,215,.39);box-shadow:0 28px 85px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.14);backdrop-filter:blur(24px) saturate(95%);-webkit-backdrop-filter:blur(24px) saturate(95%)}
+.chat-container::before {background:linear-gradient(125deg,rgba(255,250,238,.08),transparent 30%,transparent 75%,rgba(227,189,121,.07));}
+.chat-header {min-height:84px;background:rgba(24,23,22,.27);border-bottom:1px solid rgba(227,189,121,.19)}
+.ai-avatar,.welcome-icon {background:linear-gradient(140deg,#f8dfae,#a78043);color:#1b1915;box-shadow:0 8px 24px rgba(227,189,121,.11)}
+.ai-status .status-dot {background:#d9c5a1;box-shadow:0 0 10px rgba(227,189,121,.5)}
+.message-row.user .message-bubble {background:linear-gradient(130deg,rgba(178,140,85,.54),rgba(103,82,53,.55));color:#fff9ef;border-color:rgba(250,221,167,.25)}
+.message-row.ai .message-bubble {background:rgba(25,25,25,.46);border:1px solid rgba(249,237,217,.16)}
+.mode-btn.active {background:rgba(227,189,121,.87);color:#1b1711;border-color:rgba(227,189,121,.75)}
+.send-btn {background:linear-gradient(140deg,#f6d9a2,#d6a65d);color:#211b13;box-shadow:0 8px 25px rgba(210,157,76,.16)}
+.input-box {background:rgba(22,22,22,.46);border-color:rgba(241,223,194,.27)}
+.input-box:focus-within {border-color:rgba(227,189,121,.65)}
+.language-option.active {background:#e3bd79;color:#151310}
+button:focus-visible {outline-color:#e3bd79}
+.window-actions {display:flex;gap:8px;align-items:center}
+.window-action {width:37px;height:37px;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#f7f3ed;cursor:pointer;font-size:19px}
+.window-action:hover {background:rgba(227,189,121,.23)}
+.close-chat {display:none}
+/* Embedded iframe mode keeps dashboard visible under the modal. */
+html.embedded,html.embedded body {width:100%;height:100%;min-height:0;background:transparent!important}
+html.embedded body {padding:0;overflow:hidden}
+html.embedded body::before,html.embedded body::after {display:none}
+html.embedded .page {width:100%;height:100%;min-height:0}
+html.embedded .topbar {display:none}
+html.embedded .chat-container {width:100%;height:100%;min-height:0;border-radius:23px}
+html.embedded .close-chat {display:grid}
+@media(max-width:700px){.chat-header{padding:12px 15px}.chat-container{min-height:0}.ai-text h2{font-size:16px}.clear-btn{padding:8px;font-size:11px}.window-action{width:32px;height:32px}.chat-area{padding:15px 12px}}
+
+    
+
+/* ==========================================================
+   PENTRA ONE — TRANSPARENT PREMIUM GLASS (embedded mode)
+   The blur/glass lives on the dashboard's panel (parent page),
+   so inside the iframe everything stays transparent and there
+   is NO backdrop-filter here = no lag.
+   ========================================================== */
+html.embedded, html.embedded body, html.embedded .page {
+    background: transparent !important;
+    background-image: none !important;
+}
+html.embedded .chat-container {
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+html.embedded .chat-container::before {
+    background: linear-gradient(125deg, rgba(255,255,255,.05), transparent 34%, rgba(227,189,121,.04)) !important;
+}
+html.embedded .chat-header {
+    background: rgba(255,255,255,.025) !important;
+    border-bottom: 1px solid rgba(227,189,121,.20) !important;
+}
+html.embedded .chat-input-area {
+    background: rgba(8,8,10,.10) !important;
+    border-top: 1px solid rgba(255,255,255,.08) !important;
+    backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+}
+html.embedded .input-box {
+    background: rgba(255,255,255,.07) !important;
+    border: 1px solid rgba(241,223,194,.24) !important;
+    backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+}
+html.embedded .input-box:focus-within {
+    border-color: rgba(227,189,121,.70) !important;
+    box-shadow: 0 0 0 3px rgba(227,189,121,.10) !important;
+}
+html.embedded .message-row.ai .message-bubble {
+    background: rgba(255,255,255,.075) !important;
+    border: 1px solid rgba(249,237,217,.14) !important;
+    backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+}
+html.embedded .message-row.user .message-bubble {
+    background: linear-gradient(130deg, rgba(205,165,100,.62), rgba(120,94,58,.58)) !important;
+    border-color: rgba(250,221,167,.28) !important;
+    color: #fff9ef !important;
+}
+html.embedded .mode-btn { background: rgba(255,255,255,.05); }
+html.embedded .mode-btn.active { background: rgba(227,189,121,.92); }
+html.embedded .clear-btn,
+html.embedded .window-action,
+html.embedded .language-trigger,
+html.embedded .voice-btn {
+    backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+}
+html.embedded .language-menu {
+    background: rgba(22,21,20,.97) !important;
+    backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+}
+html.embedded .ai-info, html.embedded .ai-text, html.embedded .chat-area,
+html.embedded .welcome { color: #faf8f3; }
+
+/* smooth message entrance (opacity/transform only) */
+.message-row { animation: msgIn .30s cubic-bezier(.16,1,.3,1) both; }
+@keyframes msgIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.chat-area { overscroll-behavior: contain; }
+@media (prefers-reduced-motion: reduce) { .message-row { animation: none; } }
+
+/* ==========================================================
+   THEME COLORS — change these 4 values to recolor everything
+   ========================================================== */
+:root{
+  --accent:#292b30;        /* charcoal */
+  --accent-2:#484b52;      /* graphite */
+  --accent-soft:rgba(35,37,42,.22);
+  --accent-line:rgba(165,168,175,.45);
+}
+.ai-avatar,.welcome-icon{background:linear-gradient(140deg,var(--accent-2),var(--accent))!important;color:#fff!important;box-shadow:0 8px 24px rgba(27,28,32,.35)!important}
+.ai-status .status-dot{background:#34d399!important;box-shadow:0 0 10px rgba(52,211,153,.7)!important}
+.send-btn{background:linear-gradient(135deg,var(--accent-2),var(--accent))!important;color:#fff!important;box-shadow:0 8px 22px rgba(27,28,32,.40)!important}
+.send-btn:hover{box-shadow:0 10px 28px rgba(27,28,32,.55)!important}
+.mode-btn.active,html.embedded .mode-btn.active{background:linear-gradient(135deg,var(--accent-2),var(--accent))!important;color:#fff!important;border-color:transparent!important;box-shadow:0 8px 20px rgba(27,28,32,.35)!important}
+.mode-btn:hover{border-color:var(--accent-line)!important}
+.message-row.user .message-bubble,html.embedded .message-row.user .message-bubble{background:linear-gradient(135deg,rgba(68,71,78,.78),rgba(35,37,42,.74))!important;border:1px solid rgba(170,174,182,.40)!important;color:#fff!important}
+.input-box:focus-within,html.embedded .input-box:focus-within{border-color:var(--accent-line)!important;box-shadow:0 0 0 3px var(--accent-soft)!important}
+html.embedded .input-box{border-color:rgba(170,174,182,.22)!important}
+.voice-btn:hover,.clear-btn:hover,.window-action:hover,.language-trigger:hover,.language-trigger.open{border-color:var(--accent-line)!important;background:var(--accent-soft)!important}
+.voice-btn.listening{background:var(--accent-soft)!important;border-color:var(--accent-line)!important}
+.language-option.active{background:linear-gradient(135deg,var(--accent-2),var(--accent))!important;color:#fff!important}
+button:focus-visible{outline-color:var(--accent-2)!important}
+.chat-header,html.embedded .chat-header{border-bottom:1px solid rgba(165,168,175,.22)!important}
+.chat-container::before,html.embedded .chat-container::before{background:linear-gradient(125deg,rgba(255,255,255,.05),transparent 34%,rgba(35,37,42,.07))!important}
+body{background-image:radial-gradient(circle at 85% 15%,rgba(35,37,42,.14),transparent 35%),linear-gradient(135deg,#0b0d14,#06070b)!important}
+.message-row.ai .message-bubble strong{color:#e0e0e0}
+#voiceStatus{color:#b8bbc1!important}
+
+/* Listen button */
+.speak-btn{
+  display:inline-flex;align-items:center;gap:7px;margin-top:11px;padding:7px 14px 7px 11px;
+  border-radius:999px;font:600 12px/1 inherit;font-family:inherit;letter-spacing:.2px;
+  color:#e8e8e8;cursor:pointer;
+  background:linear-gradient(135deg,rgba(68,71,78,.22),rgba(35,37,42,.22));
+  border:1px solid rgba(165,168,175,.40);
+  transition:transform .18s ease,background .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+.speak-btn svg{width:15px;height:15px;flex-shrink:0}
+.speak-btn:hover{color:#fff;transform:translateY(-1px);background:linear-gradient(135deg,rgba(68,71,78,.55),rgba(35,37,42,.55));border-color:rgba(170,174,182,.7);box-shadow:0 6px 18px rgba(27,28,32,.35)}
+.speak-btn:active{transform:translateY(0) scale(.97)}
+
+/* ==========================================================
+   PREMIUM LAYER — aurora, ring, chips, actions, entrance
+   ========================================================== */
+.chat-container::after{
+  content:"";position:absolute;inset:-35%;pointer-events:none;z-index:1;
+  background:
+    radial-gradient(circle at 24% 30%,rgba(35,37,42,.22),transparent 38%),
+    radial-gradient(circle at 76% 72%,rgba(68,71,78,.18),transparent 40%),
+    radial-gradient(circle at 60% 20%,rgba(75,75,80,.10),transparent 34%);
+  animation:aurora 16s ease-in-out infinite alternate;will-change:transform;
+}
+@keyframes aurora{0%{transform:translate3d(-3%,-2%,0) rotate(0deg)}100%{transform:translate3d(3%,3%,0) rotate(8deg)}}
+
+.ai-avatar{position:relative}
+.ai-avatar::after{content:"";position:absolute;inset:-5px;border-radius:20px;border:1.5px solid rgba(165,168,175,.55);animation:ring 2.8s ease-out infinite;pointer-events:none}
+@keyframes ring{0%{transform:scale(.92);opacity:.9}100%{transform:scale(1.28);opacity:0}}
+
+.welcome-icon{animation:floatY 5s ease-in-out infinite;position:relative}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.welcome h1{background:linear-gradient(120deg,#ffffff 10%,#e0e0e0 50%,#b9bdc5 90%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+
+.suggest{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:26px}
+.chip{
+  padding:10px 16px;border-radius:14px;font:500 12.5px/1.3 inherit;font-family:inherit;color:#e8e8e8;cursor:pointer;
+  background:rgba(255,255,255,.06);border:1px solid rgba(170,174,182,.24);
+  transition:transform .2s ease,background .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+.chip:hover{transform:translateY(-2px);background:linear-gradient(135deg,rgba(68,71,78,.30),rgba(35,37,42,.30));border-color:rgba(170,174,182,.65);box-shadow:0 8px 22px rgba(27,28,32,.30)}
+.chip:active{transform:scale(.97)}
+
+.msg-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.msg-actions .speak-btn{margin-top:0}
+.copy-btn{
+  display:inline-flex;align-items:center;gap:7px;padding:7px 13px 7px 10px;border-radius:999px;
+  font:600 12px/1 inherit;font-family:inherit;color:rgba(225,225,225,.78);cursor:pointer;
+  background:rgba(255,255,255,.05);border:1px solid rgba(170,174,182,.20);transition:.18s ease;
+}
+.copy-btn svg{width:14px;height:14px}
+.copy-btn:hover{color:#fff;border-color:rgba(170,174,182,.55);background:rgba(255,255,255,.10)}
+.copy-btn.done{color:#6ee7b7;border-color:rgba(110,231,183,.5)}
+
+/* Listen / Stop — one button, three states */
+.speak-btn[data-state="loading"] svg{animation:spin .9s linear infinite}
+.speak-btn[data-state="playing"]{
+  color:#fff;background:linear-gradient(135deg,#484b52,#292b30);border-color:rgba(195,196,199,.7);
+  animation:speakPulse 1.6s ease-in-out infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes speakPulse{0%,100%{box-shadow:0 0 0 0 rgba(35,37,42,.55)}50%{box-shadow:0 0 0 7px rgba(35,37,42,0)}}
+
+/* typing dots — shimmer */
+.typing-dot{background:linear-gradient(135deg,#b9bdc5,#b8bbc1)!important}
+
+/* staggered entrance (replayed by the dashboard each time the panel opens) */
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+html.enter .chat-header{animation:rise .55s cubic-bezier(.16,1,.3,1) .08s both}
+html.enter .welcome-icon{animation:rise .6s cubic-bezier(.16,1,.3,1) .16s both,floatY 5s ease-in-out .8s infinite}
+html.enter .welcome h1{animation:rise .6s cubic-bezier(.16,1,.3,1) .22s both}
+html.enter .welcome p{animation:rise .6s cubic-bezier(.16,1,.3,1) .28s both}
+html.enter .language-note{animation:rise .6s cubic-bezier(.16,1,.3,1) .33s both}
+html.enter .chip{animation:rise .6s cubic-bezier(.16,1,.3,1) both}
+html.enter .chip:nth-child(1){animation-delay:.38s}html.enter .chip:nth-child(2){animation-delay:.43s}
+html.enter .chip:nth-child(3){animation-delay:.48s}html.enter .chip:nth-child(4){animation-delay:.53s}
+html.enter .messages{animation:rise .5s cubic-bezier(.16,1,.3,1) .2s both}
+html.enter .response-tools{animation:rise .55s cubic-bezier(.16,1,.3,1) .45s both}
+html.enter .chat-input-area{animation:rise .6s cubic-bezier(.16,1,.3,1) .52s both}
+
+@media (prefers-reduced-motion:reduce){
+  .chat-container::after,.ai-avatar::after,.welcome-icon,.speak-btn[data-state="playing"]{animation:none!important}
+  html.enter *{animation:none!important}
+}
+</style>
 
 
 <style id="pentraone-brand-font">
@@ -881,7 +1106,7 @@
 
                         <span class="status-dot"></span>
 
-                        Online • Minimal glass support
+                        Online • Your learning companion
 
                     </div>
 
@@ -890,13 +1115,12 @@
             </div>
 
 
-            <button
-                type="button"
-                class="clear-btn"
-                onclick="clearChat()"
-            >
-                Clear chat
-            </button>
+            <div class="window-actions">
+                <button type="button" class="clear-btn" onclick="clearChat()">Clear chat</button>
+                <button type="button" class="window-action close-chat" onclick="window.parent.postMessage({type:'pentra-ai-minimize'}, window.location.origin)" aria-label="Minimize AI Tutor" title="Minimize">−</button>
+                <button type="button" class="window-action close-chat" onclick="window.parent.postMessage({type:'pentra-ai-maximize'}, window.location.origin)" aria-label="Maximize AI Tutor" title="Maximize">□</button>
+                <button type="button" class="window-action close-chat" onclick="window.parent.postMessage({type:'pentra-ai-close'}, window.location.origin)" aria-label="Close AI Tutor" title="Close">×</button>
+            </div>
 
         </div>
 
@@ -926,7 +1150,7 @@
                 </h1>
 
                 <p>
-                    Type, speak, or use + to add photos of your questions. Select multiple photos to get an answer for each one.
+                    Type or speak your question. Get clear explanations in the language you prefer.
                 </p>
 
                 <div class="language-note">
@@ -980,15 +1204,8 @@
         <!-- INPUT -->
 
         <div class="chat-input-area">
-
-
-            <div id="photoPreview" class="photo-preview" aria-label="Selected photos"></div>
-            <div id="photoStatus" class="photo-status" role="status" aria-live="polite"></div>
-            <input id="photoInput" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
+            <div id="chatStatus" class="photo-status" role="status" aria-live="polite"></div>
             <div class="input-box">
-                <button type="button" class="voice-btn attach-btn" id="attachButton"
-                        title="Add photos" aria-label="Add photos"
-                        onclick="document.getElementById('photoInput').click()">+</button>
 
                 <textarea
                     class="question-input"
@@ -1105,12 +1322,22 @@
 
 
 <script>
+    // Activate modal-friendly layout only for the same-origin dashboard iframe.
+    if (new URLSearchParams(window.location.search).get('floating') === '1' && window.parent !== window) {
+        document.documentElement.classList.add('embedded');
+    }
 
+    const LISTEN_HTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg><span>Listen</span>';
+
+    const STOP_HTML = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.5"/></svg><span>Stop</span>';
+    const LOAD_HTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9" /></svg><span>Stop</span>';
+    const COPY_HTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>Copy</span>';
+    const DONE_HTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Copied</span>';
     let answerMode = "quick";
     let chatHistory = [];
     let isSending = false;
-    let pendingPhotos = [];
-    const photoStatus = document.getElementById('photoStatus');
+    
+    const photoStatus = document.getElementById('chatStatus');
 
     /* =========================================
        CUSTOM LANGUAGE DROPDOWN
@@ -1161,57 +1388,13 @@
     document.addEventListener('keydown', function (event) {
         if (event.key === 'Escape') closeLanguageMenu();
     });
-    function renderPhotos() {
-        const preview = document.getElementById('photoPreview');
-        preview.replaceChildren();
-        for (const photo of pendingPhotos) {
-            const card = document.createElement('div');
-            card.className = 'photo-card';
-            const img = document.createElement('img');
-            img.src = photo.url;
-            img.alt = photo.file.name;
-            const label = document.createElement('span');
-            label.textContent = photo.file.name;
-            const remove = document.createElement('button');
-            remove.type = 'button';
-            remove.className = 'photo-remove';
-            remove.textContent = '×';
-            remove.setAttribute('aria-label', 'Remove ' + photo.file.name);
-            remove.disabled = isSending;
-            remove.onclick = () => {
-                if (isSending) return;
-                pendingPhotos = pendingPhotos.filter(item => item !== photo);
-                URL.revokeObjectURL(photo.url);
-                renderPhotos();
-                photoStatus.textContent = pendingPhotos.length ? pendingPhotos.length + ' photo(s) selected' : '';
-            };
-            card.append(img, label, remove);
-            preview.appendChild(card);
-        }
-    }
-    document.getElementById('photoInput').addEventListener('change', event => {
-        if (isSending) return;
-        const rejected = [];
-        for (const file of event.target.files) {
-            if (!['image/jpeg','image/png','image/webp'].includes(file.type) || !file.size || file.size > 10*1024*1024) {
-                rejected.push(file.name);
-                continue;
-            }
-            pendingPhotos.push({file, url:URL.createObjectURL(file)});
-        }
-        event.target.value = '';
-        renderPhotos();
-        photoStatus.textContent = pendingPhotos.length + ' photo(s) selected. No daily photo-count limit.';
-        if (rejected.length) photoStatus.textContent += ' Not added: ' + rejected.join(', ') + '. Use JPG, PNG or WebP, up to 10 MB each.';
-    });
     function setChatBusy(busy, allowTyping = false) {
         isSending = busy;
-        for (const id of ['sendButton','attachButton','photoInput','voiceButton','voiceLanguage']) {
+        for (const id of ['sendButton','voiceButton','voiceLanguage']) {
             document.getElementById(id).disabled = busy;
         }
         document.getElementById('questionInput').disabled = busy && !allowTyping;
         document.querySelector('.clear-btn').disabled = busy;
-        renderPhotos();
     }
 
 
@@ -1260,6 +1443,84 @@
     }
 
 
+    // Render basic Markdown safely without treating AI text as HTML.
+    function renderTutorAnswer(bubble, source) {
+        bubble.replaceChildren();
+        const lines = String(source || '').replace(/\r\n/g, '\n').split('\n');
+        let currentList = null;
+        function richText(parent, value) {
+            const pattern = /(\*\*[^*\n]+\*\*|__[^_\n]+__|`[^`\n]+`|\*[^*\n]+\*)/g;
+            let pos = 0, match;
+            while ((match = pattern.exec(value)) !== null) {
+                if (match.index > pos) parent.appendChild(document.createTextNode(value.slice(pos, match.index)));
+                const token = match[0];
+                const code = token.startsWith('`');
+                const bold = token.startsWith('**') || token.startsWith('__');
+                const el = document.createElement(code ? 'code' : bold ? 'strong' : 'em');
+                el.textContent = token.slice(bold ? 2 : 1, bold ? -2 : -1);
+                parent.appendChild(el);
+                pos = pattern.lastIndex;
+            }
+            if (pos < value.length) parent.appendChild(document.createTextNode(value.slice(pos)));
+        }
+        for (const raw of lines) {
+            const line = raw.trim();
+            if (!line) { currentList = null; continue; }
+            const numbered = line.match(/^(\d+)[.)]\s+(.+)$/);
+            const bullet = line.match(/^[-*•]\s+(.+)$/);
+            if (numbered || bullet) {
+                const type = numbered ? 'ol' : 'ul';
+                if (!currentList || currentList.tagName.toLowerCase() !== type) {
+                    currentList = document.createElement(type);
+                    if (numbered) currentList.start = Number(numbered[1]);
+                    bubble.appendChild(currentList);
+                }
+                const li = document.createElement('li');
+                richText(li, numbered ? numbered[2] : bullet[1]);
+                currentList.appendChild(li);
+            } else {
+                currentList = null;
+                const heading = line.match(/^#{1,3}\s+(.+)$/);
+                const paragraph = document.createElement(heading ? 'strong' : 'p');
+                richText(paragraph, heading ? heading[1] : line);
+                bubble.appendChild(paragraph);
+            }
+        }
+    }
+
+
+    function makeActions(text) {
+        const wrap = document.createElement('div');
+        wrap.className = 'msg-actions';
+
+        const listen = document.createElement('button');
+        listen.type = 'button';
+        listen.className = 'speak-btn';
+        listen.dataset.state = 'idle';
+        listen.innerHTML = LISTEN_HTML;
+        listen.onclick = () => speakText(text, listen);
+
+        const copy = document.createElement('button');
+        copy.type = 'button';
+        copy.className = 'copy-btn';
+        copy.innerHTML = COPY_HTML;
+        copy.onclick = async () => {
+            try { await navigator.clipboard.writeText(text); }
+            catch (_) {
+                const t = document.createElement('textarea');
+                t.value = text; t.style.position = 'fixed'; t.style.opacity = '0';
+                document.body.appendChild(t); t.select();
+                try { document.execCommand('copy'); } catch (__) {}
+                t.remove();
+            }
+            copy.classList.add('done'); copy.innerHTML = DONE_HTML;
+            setTimeout(() => { copy.classList.remove('done'); copy.innerHTML = COPY_HTML; }, 1600);
+        };
+
+        wrap.append(listen, copy);
+        return wrap;
+    }
+
     function addMessage(role, text) {
 
         const messages = document.getElementById("messages");
@@ -1269,23 +1530,13 @@
 
         const bubble = document.createElement("div");
         bubble.className = "message-bubble";
-        bubble.textContent = text;
+        if (role === "user") bubble.textContent = text;
+        else renderTutorAnswer(bubble, text);
 
         row.appendChild(bubble);
 
         if (role !== "user" && text) {
-
-            const speakButton = document.createElement("button");
-            speakButton.type = "button";
-            speakButton.className = "speak-btn";
-            speakButton.textContent = "🔊 Listen";
-
-            speakButton.onclick = function () {
-                speakText(text);
-            };
-
-            bubble.appendChild(document.createElement("br"));
-            bubble.appendChild(speakButton);
+            bubble.appendChild(makeActions(text));
         }
 
         messages.appendChild(row);
@@ -1350,7 +1601,7 @@
         if (!response.body) throw new Error('Your browser does not support streaming.');
         const reader = response.body.getReader();
         const decoder = new TextDecoder('utf-8');
-        let buffer = '', answer = '', bubble = null, complete = false;
+        let buffer = '', answer = '', bubble = null, complete = false, rafPending = false, finished = false;
         function consume(line) {
             if (!line.trim()) return;
             const data = JSON.parse(line);
@@ -1361,8 +1612,13 @@
                     bubble = addMessage('assistant', '').querySelector('.message-bubble');
                 }
                 answer += data.text || '';
-                bubble.textContent = answer;
-                scrollToBottom();
+                if (!rafPending) {
+                    rafPending = true;
+                    requestAnimationFrame(() => {
+                        rafPending = false;
+                        if (bubble && !finished) { renderTutorAnswer(bubble, answer); scrollToBottom(); }
+                    });
+                }
             }
             if (data.type === 'done') complete = data.saved === true;
         }
@@ -1378,10 +1634,9 @@
             }
             consume(buffer);
             if (!complete || !answer.trim()) throw new Error('Answer interrupted. Please retry; it was not confirmed saved.');
-            const listen = document.createElement('button');
-            listen.type = 'button'; listen.className = 'speak-btn'; listen.textContent = '🔊 Listen';
-            listen.onclick = () => speakText(answer);
-            bubble.append(document.createElement('br'), listen);
+            finished = true;
+            renderTutorAnswer(bubble, answer);
+            bubble.appendChild(makeActions(answer));
             return answer;
         } catch (error) {
             if (bubble) bubble.appendChild(document.createTextNode('\n[Incomplete / not confirmed saved]'));
@@ -1394,66 +1649,38 @@
         if (isSending) return;
         const input = document.getElementById('questionInput');
         const question = input.value.trim();
-        const batch = pendingPhotos.slice();
-        if (!question && !batch.length) return;
+        if (!question) return;
         if (question.length > 3000) {
             photoStatus.textContent = 'Please keep your question under 3000 characters.';
             return;
         }
         const language = document.getElementById('voiceLanguage').value;
         const mode = answerMode;
-        const effectiveQuestion = question || 'Read the question in this photo and explain the answer.';
         showConversation();
         setChatBusy(true, true);
-        // Snapshot above belongs to this request; the input now holds a NEW draft.
         input.value = '';
         input.dispatchEvent(new Event('input', {bubbles: true}));
-        input.focus();
-        let succeeded = 0;
+        addMessage('user', question);
+        addTypingIndicator();
+        photoStatus.textContent = 'Thinking…';
         try {
-            for (const [index, photo] of (batch.length ? batch : [null]).entries()) {
-                photoStatus.textContent = photo ? `Reading photo ${index+1} of ${batch.length}…` : 'Thinking…';
-                const row = addMessage('user', photo ? `${photo.file.name}\n${question || 'Please explain this question.'}` : question);
-                if (photo) {
-                    const img = document.createElement('img');
-                    img.className = 'message-photo';
-                    img.src = URL.createObjectURL(photo.file); img.alt = photo.file.name;
-                    row.querySelector('.message-bubble').prepend(img);
-                }
-                addTypingIndicator();
-                try {
-                    const headers = {'X-CSRFToken':getCsrfToken()};
-                    let body;
-                    if (photo) {
-                        body = new FormData();
-                        body.append('images', photo.file);
-                        body.append('question', effectiveQuestion);
-                        body.append('mode', mode); body.append('language', language);
-                        body.append('stream', 'true');
-                    } else {
-                        headers['Content-Type'] = 'application/json';
-                        body = JSON.stringify({question, mode, language, stream:true});
-                    }
-                    const response = await fetch("{% url 'education:ask_doubt_api' %}", {method:'POST', headers, body});
-                    const answer = await readAnswerStream(response);
-                    if (photo) {
-                        pendingPhotos = pendingPhotos.filter(item => item !== photo);
-                        URL.revokeObjectURL(photo.url); renderPhotos();
-                    }
-                    succeeded++;
-                    chatHistory.push({role:'user', text:effectiveQuestion}, {role:'assistant', text:answer});
-                } catch (error) {
-                    removeTypingIndicator();
-                    addMessage('assistant', error.message || 'Unable to connect. Please try again.');
-                    break;
-                }
-            }
-            // Never clear or overwrite a new draft when the previous answer finishes.
-            photoStatus.textContent = pendingPhotos.length
-                ? `${succeeded} completed. ${pendingPhotos.length} photo(s) remain; press Send to retry.`
-                : succeeded ? 'Chat saved to your account.' : 'Not completed. Please retry.';
+            const response = await fetch("{% url 'education:ask_doubt_api' %}", {
+                method: 'POST',
+                headers: {'Content-Type':'application/json', 'X-CSRFToken':getCsrfToken()},
+                body: JSON.stringify({question, mode, language, stream:true})
+            });
+            const answer = await readAnswerStream(response);
+            chatHistory.push({role:'user', text:question}, {role:'assistant', text:answer});
+            photoStatus.textContent = 'Chat saved to your account.';
+        } catch (error) {
+            removeTypingIndicator();
+            addMessage('assistant', error.message || 'Unable to connect. Please try again.');
+            photoStatus.textContent = 'Not completed. Please retry.';
         } finally {
-            removeTypingIndicator(); setChatBusy(false); input.focus(); scrollToBottom();
+            removeTypingIndicator();
+            setChatBusy(false);
+            input.focus();
+            scrollToBottom();
         }
     }
 
@@ -1617,95 +1844,104 @@
 
     let currentVoiceAudio = null;
     let currentVoiceUrl = null;
+    let speakingBtn = null;
+    let speakToken = 0;
 
+    function setSpeakState(btn, state) {
+        if (!btn) return;
+        btn.dataset.state = state;
+        btn.innerHTML = state === 'playing' ? STOP_HTML : state === 'loading' ? LOAD_HTML : LISTEN_HTML;
+    }
 
-    async function speakText(text) {
+    function releaseVoice() {
+        if (currentVoiceAudio) { try { currentVoiceAudio.pause(); } catch (_) {} currentVoiceAudio = null; }
+        if (currentVoiceUrl) { URL.revokeObjectURL(currentVoiceUrl); currentVoiceUrl = null; }
+    }
 
-        const selectedLanguage =
-            document.getElementById("voiceLanguage").value;
+    function stopSpeaking() {
+        speakToken++;
+        releaseVoice();
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        if (speakingBtn) { setSpeakState(speakingBtn, 'idle'); speakingBtn = null; }
+        setVoiceStatus('');
+    }
 
-        const language =
-            selectedLanguage === "auto"
-                ? detectSpeechLanguage(text)
-                : selectedLanguage;
+    function finishSpeaking(token) {
+        if (token !== speakToken) return;
+        releaseVoice();
+        if (speakingBtn) { setSpeakState(speakingBtn, 'idle'); speakingBtn = null; }
+        setVoiceStatus('');
+    }
+
+    // One button: Listen -> (loading) -> Stop. Clicking while active stops playback.
+    async function speakText(text, btn) {
+
+        if (btn && speakingBtn === btn) { stopSpeaking(); return; }
+        stopSpeaking();
+
+        const token = ++speakToken;
+        speakingBtn = btn || null;
+        setSpeakState(btn, 'loading');
+
+        const selectedLanguage = document.getElementById("voiceLanguage").value;
+        const language = selectedLanguage === "auto" ? detectSpeechLanguage(text) : selectedLanguage;
 
         try {
-
-            if (currentVoiceAudio) {
-                currentVoiceAudio.pause();
-                currentVoiceAudio = null;
-            }
-
-            if (currentVoiceUrl) {
-                URL.revokeObjectURL(currentVoiceUrl);
-                currentVoiceUrl = null;
-            }
-
             setVoiceStatus("🔊 Preparing natural voice...");
 
-            const response = await fetch(
-                "{% url 'education:text_to_speech' %}",
-                {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json",
-                        "X-CSRFToken": getCsrfToken()
-                    },
-                    body: JSON.stringify({
-                        text: text,
-                        language: language
-                    })
-                }
-            );
+            const response = await fetch("{% url 'education:text_to_speech' %}", {
+                method: "POST",
+                headers: { "Content-Type": "application/json", "X-CSRFToken": getCsrfToken() },
+                body: JSON.stringify({ text: text, language: language })
+            });
+
+            if (token !== speakToken) return;
 
             if (!response.ok) {
                 let errorMessage = "Could not generate voice.";
-                try {
-                    const data = await response.json();
-                    errorMessage = data.error || errorMessage;
-                } catch (_) {}
+                try { const data = await response.json(); errorMessage = data.error || errorMessage; } catch (_) {}
                 throw new Error(errorMessage);
             }
 
             const audioBlob = await response.blob();
+            if (token !== speakToken) return;
+
             currentVoiceUrl = URL.createObjectURL(audioBlob);
             currentVoiceAudio = new Audio(currentVoiceUrl);
 
             currentVoiceAudio.onplay = function () {
+                if (token !== speakToken) return;
+                setSpeakState(btn, 'playing');
                 setVoiceStatus("🔊 Speaking...");
             };
-
-            currentVoiceAudio.onended = function () {
-                setVoiceStatus("");
-
-                if (currentVoiceUrl) {
-                    URL.revokeObjectURL(currentVoiceUrl);
-                    currentVoiceUrl = null;
-                }
-
-                currentVoiceAudio = null;
-            };
-
+            currentVoiceAudio.onended = function () { finishSpeaking(token); };
             currentVoiceAudio.onerror = function () {
+                if (token !== speakToken) return;
                 setVoiceStatus("Could not play this voice.", true);
-
-                if (currentVoiceUrl) {
-                    URL.revokeObjectURL(currentVoiceUrl);
-                    currentVoiceUrl = null;
-                }
-
-                currentVoiceAudio = null;
+                finishSpeaking(token);
             };
 
             await currentVoiceAudio.play();
 
         } catch (error) {
 
+            if (token !== speakToken) return;
             console.error("TTS error:", error);
-            setVoiceStatus(
-                error.message || "Voice generation failed.",
-                true
-            );
+            releaseVoice();
+
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = language;
+                utterance.rate = 0.95;
+                utterance.onstart = () => { if (token === speakToken) { setSpeakState(btn, 'playing'); setVoiceStatus('🔊 Speaking with browser voice...'); } };
+                utterance.onend = () => finishSpeaking(token);
+                utterance.onerror = () => { if (token === speakToken) { setVoiceStatus('Voice unavailable. Check installed browser voices.', true); finishSpeaking(token); } };
+                window.speechSynthesis.speak(utterance);
+            } else {
+                setVoiceStatus(error.message || 'Voice generation failed.', true);
+                finishSpeaking(token);
+            }
         }
     }
 
@@ -2085,6 +2321,7 @@
     async function clearChat() {
         if (isSending) return;
         if (!window.confirm('Delete your saved Education chat?')) return;
+        stopSpeaking();
         setChatBusy(true);
         try {
             const response = await fetch("{% url 'education:ask_doubt_api' %}", {
@@ -2094,8 +2331,6 @@
             });
             const data = await response.json();
             if (!response.ok || !data.success) throw new Error(data.error || 'Could not clear saved chat.');
-            for (const photo of pendingPhotos) URL.revokeObjectURL(photo.url);
-            pendingPhotos = []; renderPhotos();
             document.querySelectorAll('.message-photo').forEach(img => URL.revokeObjectURL(img.src));
             document.getElementById('messages').replaceChildren();
             document.getElementById('messages').style.display = 'none';
@@ -2106,6 +2341,27 @@
         } catch (error) { photoStatus.textContent = error.message; }
         finally { setChatBusy(false); document.getElementById('questionInput').focus(); }
     }
+
+    /* auto-growing textarea */
+    (function () {
+        const ta = document.getElementById('questionInput');
+        const grow = () => { ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight, 110) + 'px'; };
+        ta.addEventListener('input', grow);
+    })();
+
+    /* entrance animation: replayed by the dashboard each time the panel opens */
+    function playEnter() {
+        const root = document.documentElement;
+        root.classList.remove('enter');
+        void root.offsetWidth;
+        root.classList.add('enter');
+        setTimeout(() => root.classList.remove('enter'), 1400);
+    }
+    window.addEventListener('message', e => {
+        if (e.origin === window.location.origin && e.data && e.data.type === 'pentra-ai-enter') playEnter();
+    });
+    if (!document.documentElement.classList.contains('embedded')) playEnter();
+
     restoreChat();
 
 </script>

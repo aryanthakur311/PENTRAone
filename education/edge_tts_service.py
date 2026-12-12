@@ -1,4 +1,4 @@
-"""Edge TTS helper for Udaan Education chatbot.
+"""Edge TTS helper for Pentra One Education chatbot.
 
 Uses Microsoft Edge online neural voices through the ``edge-tts`` package.
 No API key is required. Internet access is required when speech is generated.
@@ -6,6 +6,10 @@ No API key is required. Internet access is required when speech is generated.
 
 import asyncio
 import edge_tts
+
+# Retry transient network / upstream voice failures with a bounded timeout.
+TTS_TIMEOUT_SECONDS = 45
+TTS_ATTEMPTS = 2
 
 
 VOICE_MAP = {
@@ -85,4 +89,17 @@ def synthesize_speech(text, language):
     if not clean_text:
         raise ValueError("No text provided for speech synthesis.")
 
-    return asyncio.run(_synthesize(clean_text, language))
+    async def run_with_retry():
+        last_error = None
+        for attempt in range(TTS_ATTEMPTS):
+            try:
+                return await asyncio.wait_for(
+                    _synthesize(clean_text, language), timeout=TTS_TIMEOUT_SECONDS
+                )
+            except Exception as exc:
+                last_error = exc
+                if attempt + 1 < TTS_ATTEMPTS:
+                    await asyncio.sleep(1)
+        raise RuntimeError("Voice service is temporarily unavailable. Please retry.") from last_error
+
+    return asyncio.run(run_with_retry())

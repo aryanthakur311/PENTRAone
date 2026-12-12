@@ -1,0 +1,62 @@
+# Audio files
+*.wav
+*.mp3
+*.flac
+*.aac
+*.ogg
+*.wma
+*.m4a
+*.aiff
+*.alac
+*.dsd
+*.pcm
+*.opus
+*.amr
+*.mid
+
+# Model files - tracked with Git LFS
+# *.pt  # Now tracked by LFS
+# *.pth # Now tracked by LFS
+*.bin
+*.safetensors
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+.eggs/
+models/
+# Virtual environment
+tts/
+venv/
+.venv/
+env/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Test outputs
+outputs/
+
+# Dataset (too large)
+dataset/
+
+# Docs
+*.docx
+
+# Cache
+.cache/
+models/*/.cache/
+
+.next/
+node_modules/
+.env.local

@@ -17,6 +17,7 @@ from django.core.files import File
 from django.http import HttpResponse, JsonResponse, StreamingHttpResponse
 from django.urls import reverse
 from django.db.models import Q
+from django.views.decorators.clickjacking import xframe_options_sameorigin
 
 from .models import (
     EducationProfile,
@@ -646,6 +647,7 @@ def student_progress(request):
 # STUDENT - ASK DOUBT AI TUTOR
 # ============================================================
 
+@xframe_options_sameorigin
 @student_required
 def ask_doubt(request):
     """Render the Education AI Tutor chat page."""
@@ -783,13 +785,8 @@ def ask_doubt_api(request):
 
     images = []
     try:
-        if request.content_type == "multipart/form-data":
-            body = request.POST.dict()
-            body["stream"] = body.get("stream", "false").lower() == "true"
-            uploads = request.FILES.getlist("images")
-            if len(uploads) != 1:
-                raise ValueError("Send photos one at a time using the photo queue.")
-            images = [prepare_image(uploads[0])]
+        if request.content_type.startswith("multipart/form-data"):
+            raise ValueError("Photo uploads are disabled. Please enter a text question.")
         else:
             body = json.loads(request.body.decode("utf-8"))
         if not isinstance(body, dict):
@@ -808,7 +805,7 @@ def ask_doubt_api(request):
     if not question and images:
         question = "Read the question in this photo and explain the answer."
     if not question or len(question) > 3000:
-        return JsonResponse({"success": False, "error": "Enter a question up to 3000 characters, or attach a photo."}, status=400)
+        return JsonResponse({"success": False, "error": "Enter a question up to 3000 characters."}, status=400)
     mode = "detail" if body.get("mode") == "detail" else "quick"
     requested_language = str(body.get("language", "auto")).strip().lower()
 
@@ -1029,7 +1026,7 @@ def text_to_speech(request):
         return JsonResponse(
             {
                 "success": False,
-                "error": "Could not generate voice. Check your internet connection and try again.",
+                "error": f"Voice service failed ({type(error).__name__}). Browser voice fallback may be available.",
             },
             status=503,
         )
@@ -2723,6 +2720,41 @@ def teacher_delete_lesson(request, lesson_id):
     )
 
 
+def generate_test_from_question_bank(chapter, mcq_count, descriptive_count):
+    """Reuse verified existing chapter questions, with no AI tokens required."""
+    existing = Question.objects.filter(test__chapter=chapter).order_by('-id')
+    selected = []
+    for kind, required in (("mcq", mcq_count), ("descriptive", descriptive_count)):
+        seen = set()
+        found = []
+        for q in existing.filter(question_type=kind):
+            text = (q.question_text or '').strip()
+            if not text or text.casefold() in seen or not (q.correct_answer or '').strip():
+                continue
+            opts = q.options or {}
+            if kind == 'mcq':
+                if not isinstance(opts, dict) or not all(str(opts.get(k, '')).strip() for k in 'ABCD'):
+                    continue
+                answer = str(q.correct_answer).strip().upper()
+                if answer not in 'ABCD':
+                    continue
+            else:
+                opts = {}
+                answer = str(q.correct_answer).strip()
+            seen.add(text.casefold())
+            found.append({'type': kind, 'question': text, 'options': opts,
+                          'correct_answer': answer, 'marks': 1 if kind == 'mcq' else 5})
+            if len(found) == required:
+                break
+        if len(found) != required:
+            raise ValueError(
+                f"AI quota unavailable and this chapter has only {len(found)} reusable {kind} "
+                f"questions (need {required}). Add more questions to the question bank or configure another API provider."
+            )
+        selected.extend(found)
+    return {'title': f'{chapter.name} - Question Bank Test', 'questions': selected}
+
+
 # ============================================================
 # TEACHER - CREATE TEST
 # ============================================================
@@ -3521,11 +3553,19 @@ def teacher_create_test(request):
             # AI GENERATION
             # ====================================================
 
-            generated = generate_ai_test_questions(
-                chapter,
-                mcq_count,
-                descriptive_count
-            )
+            try:
+                generated = generate_ai_test_questions(chapter, mcq_count, descriptive_count)
+                generation_source = "AI"
+            except ValueError as ai_error:
+                # Fallback only for API access/quota errors, never for malformed AI output.
+                msg = str(ai_error).lower()
+                if not any(word in msg for word in (
+                    "quota", "resource_exhausted", "rate limit", "429", "credits",
+                    "api key", "not configured", "api request failed", "connect to the gemini api"
+                )):
+                    raise
+                generated = generate_test_from_question_bank(chapter, mcq_count, descriptive_count)
+                generation_source = "Question bank"
 
             generated_title = (
                 title
@@ -3579,7 +3619,7 @@ def teacher_create_test(request):
 
             messages.success(
                 request,
-                "AI test generated and scheduled successfully!"
+                f"{generation_source} test generated and scheduled successfully!"
             )
 
         except ValueError as exc:

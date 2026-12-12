@@ -1,9 +1,50 @@
+
+# ==================================
+# PENTRAone - Git Ignore
+# ==================================
+
+# Python Virtual Environment
 venv/
-models/
-dataset/
-.env
+.venv/
+env/
+
+# Python Cache
 __pycache__/
+*.py[cod]
 *.pyc
-db.sqlite3
+
+# Environment Variables and API Keys
+.env
+.env.*
+!.env.example
+
+# AI Models (Large Files)
+models/
+
+# Database Files
+*.sqlite3
+*.sqlite3-journal
+
+# User Uploaded Media
 media/
+
+# Django Generated Static Files
+staticfiles/
+
+# Logs
+*.log
+
+# Large Video File
 videos/Real_Numbers.mp4
+
+# IDE Settings
+.vscode/
+.idea/
+
+# Operating System Files
+.DS_Store
+Thumbs.db
+
+# Temporary Files
+*.tmp
+*.bak

@@ -2339,6 +2339,23 @@
 
 </style>
 
+
+
+<style id="center-government-women-cards">
+    /* Only reposition the two cards on desktop; preserve all existing styling. */
+    @media (min-width: 901px) {
+        .sector-grid {
+            grid-template-columns: repeat(6, 1fr);
+        }
+
+        .sector-card:nth-child(1) { grid-column: 1 / span 2; }
+        .sector-card:nth-child(2) { grid-column: 3 / span 2; }
+        .sector-card:nth-child(3) { grid-column: 5 / span 2; }
+        .sector-card:nth-child(4) { grid-column: 2 / span 2; }
+        .sector-card:nth-child(5) { grid-column: 4 / span 2; }
+    }
+</style>
+
 </head>
 
 
